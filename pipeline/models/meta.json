@@ -1,0 +1,102 @@
+{
+  "version": "v1-global-20261215",
+  "choice": "global",
+  "features": [
+    "lag1",
+    "lag2",
+    "lag3",
+    "lag6",
+    "lag12",
+    "lag24",
+    "lag48",
+    "lag168",
+    "roll24_mean",
+    "roll24_std",
+    "roll168_mean",
+    "roll168_std",
+    "wf_temp",
+    "wf_humidity",
+    "wf_wind_speed",
+    "wf_precip",
+    "wf_blh",
+    "hour_sin",
+    "hour_cos",
+    "dow",
+    "month_sin",
+    "month_cos",
+    "horizon",
+    "city_code"
+  ],
+  "metrics": {
+    "folds": [
+      {
+        "label": "global-foldA",
+        "n": 51840,
+        "h24": {
+          "mae": 6.31,
+          "rmse": 11.16,
+          "mae_persistence": 30.68,
+          "mae_cams": 0.0,
+          "coverage80": 0.796
+        },
+        "h48": {
+          "mae": 6.96,
+          "rmse": 12.26,
+          "mae_persistence": 30.68,
+          "mae_cams": 0.0,
+          "coverage80": 0.781
+        },
+        "h72": {
+          "mae": 7.13,
+          "rmse": 12.85,
+          "mae_persistence": 30.68,
+          "mae_cams": 0.0,
+          "coverage80": 0.804
+        }
+      },
+      {
+        "label": "global-foldB",
+        "n": 51840,
+        "h24": {
+          "mae": 7.56,
+          "rmse": 13.78,
+          "mae_persistence": 39.1,
+          "mae_cams": 0.0,
+          "coverage80": 0.676
+        },
+        "h48": {
+          "mae": 8.39,
+          "rmse": 14.88,
+          "mae_persistence": 39.1,
+          "mae_cams": 0.0,
+          "coverage80": 0.661
+        },
+        "h72": {
+          "mae": 8.69,
+          "rmse": 15.46,
+          "mae_persistence": 39.1,
+          "mae_cams": 0.0,
+          "coverage80": 0.667
+        }
+      }
+    ],
+    "final_train_rows": 2750688,
+    "foldB_per_city_mean_mae_h24": 8.39,
+    "foldB_global_mae_h24": 7.56,
+    "model_choice": "global"
+  },
+  "city_codes": {
+    "delhi": 0,
+    "mumbai": 1,
+    "bengaluru": 2,
+    "kolkata": 3,
+    "chennai": 4,
+    "hyderabad": 5,
+    "london": 6,
+    "los-angeles": 7,
+    "beijing": 8,
+    "sydney": 9,
+    "cairo": 10,
+    "sao-paulo": 11
+  }
+}

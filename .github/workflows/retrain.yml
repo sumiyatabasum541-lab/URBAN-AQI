@@ -1,0 +1,27 @@
+name: Weekly retraining
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+  workflow_dispatch:
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pipeline dependencies
+        run: pip install -r apps/api/requirements.txt
+      - name: Retrain and evaluate
+        working-directory: pipeline
+        run: python train.py --skip-walk-forward
+        # train.py promotes the new model only if its validation MAE is not
+        # worse than the previous model by more than 5 percent (see MODEL.md);
+        # otherwise it records metrics without promoting.

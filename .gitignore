@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Databases and caches
+apps/api/data/*.db*
+pipeline/cache/*.parquet
+pipeline/cache/earliest_*.json
+
+# Node
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+# Env and secrets
+.env
+*.local
+
+# OS
+.DS_Store

@@ -1,0 +1,26 @@
+name: Hourly ingestion
+
+# Scheduled jobs must NOT depend on the API process being awake: they run as
+# scripts here, against the production database (Neon/Supabase free tier).
+on:
+  schedule:
+    - cron: "10 * * * *" # hourly, 10 minutes past the hour
+  workflow_dispatch:
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pipeline dependencies
+        run: pip install -r apps/api/requirements.txt
+      - name: Run hourly ingestion
+        working-directory: pipeline
+        run: python ingest.py
